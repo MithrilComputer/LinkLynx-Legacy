@@ -17,20 +17,16 @@ namespace LinkLynx.Implementations.Utility.Dispatching
     {
         private readonly ILogger consoleLogger;
         private readonly IJoinDispatcher dispatcherHelper;
-        private readonly IContractActionDispatcher contractDispatcherHelper;
         private readonly ISimpleReversePanelScriptRegistry simpleReversePageRegistry;
-        private readonly IContractReversePanelScriptRegistry contractReversePageRegistry;
-        private readonly IContractRegistry contractNameRegistry;
 
         /// <summary>
         /// The constructor for the AutoJoinRegistrar.
         /// </summary>
-        public AutoJoinRegistrar(ILogger consoleLogger, IJoinDispatcher dispatcherHelper, ISimpleReversePanelScriptRegistry simpleReversePageRegistry, IContractReversePanelScriptRegistry contractReversePageRegistry)
+        public AutoJoinRegistrar(ILogger consoleLogger, IJoinDispatcher dispatcherHelper, ISimpleReversePanelScriptRegistry simpleReversePageRegistry)
         {
             this.consoleLogger = consoleLogger;
             this.dispatcherHelper = dispatcherHelper;
             this.simpleReversePageRegistry = simpleReversePageRegistry;
-            this.contractReversePageRegistry = contractReversePageRegistry;
         }
 
         /// <summary>
