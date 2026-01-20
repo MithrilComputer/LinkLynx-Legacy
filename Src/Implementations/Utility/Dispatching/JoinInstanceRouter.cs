@@ -4,7 +4,6 @@ using LinkLynx.Core.Interfaces.Collections.Pools;
 using LinkLynx.Core.Interfaces.Collections.Registries;
 using LinkLynx.Core.Interfaces.Utility.Debugging.Logging;
 using LinkLynx.Core.Interfaces.Utility.Dispatching;
-using LinkLynx.Core.Src.Core.Interfaces.Collections.Registries;
 using LinkLynx.Implementations.Collections.Pages.Contexts;
 using LinkLynx.Implementations.Collections.Pages.Logic;
 
@@ -19,20 +18,16 @@ namespace LinkLynx.Implementations.Utility.Dispatching
         private readonly IPanelScriptGroupPool logicGroupPool;
         private readonly ISimpleReversePanelScriptRegistry reversePanelScriptRegistry;
         private readonly IJoinDispatcher dispatcherHelper;
-        private readonly IContractRegistry contractIDNameRegistry;
-        private readonly IContractActionDispatcher contractActionDispatcher;
 
         /// <summary>
         /// The constructor for the Join Instance Router.
         /// </summary>
-        public JoinInstanceRouter(ILogger consoleLogger, IPanelScriptGroupPool logicGroupPool, ISimpleReversePanelScriptRegistry reversePageRegistry, IJoinDispatcher dispatcherHelper, IContractRegistry contractIDNameRegistry, IContractActionDispatcher contractActionDispatcher)
+        public JoinInstanceRouter(ILogger consoleLogger, IPanelScriptGroupPool logicGroupPool, ISimpleReversePanelScriptRegistry reversePageRegistry, IJoinDispatcher dispatcherHelper)
         {
             this.consoleLogger = consoleLogger;
             this.logicGroupPool = logicGroupPool;
             this.reversePanelScriptRegistry = reversePageRegistry;
             this.dispatcherHelper = dispatcherHelper;
-            this.contractIDNameRegistry = contractIDNameRegistry;
-            this.contractActionDispatcher = contractActionDispatcher;
         }
 
         /// <summary>
@@ -87,18 +82,7 @@ namespace LinkLynx.Implementations.Utility.Dispatching
 
                 Action<PageLogicScript, SignalEventData> action;
 
-                // This first checks to see if the join is part of a contract, and if so uses the contract action dispatcher to get the action.
-                if (contractIDNameRegistry.TryGet(
-                    signalData.SignalJoinID,
-                    Core.Signals.SignalDirection.Incoming,
-                    out string contractName))
-                {
-                    action = contractActionDispatcher.Get(contractName);
-                }
-                else
-                {
-                    action = dispatcherHelper.GetDispatcherActionFromKey(signalData.SignalType, signalData.SignalJoinID);
-                }
+                action = dispatcherHelper.GetDispatcherActionFromKey(signalData.SignalType, signalData.SignalJoinID);
 
                 if (action == null)
                 {

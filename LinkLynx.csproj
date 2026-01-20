@@ -15,10 +15,13 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="LinkLynx.Tests\**" />
+    <Compile Remove="Src\Core\YamlBlueprints\**" />
     <Compile Remove="Tests\**" />
     <EmbeddedResource Remove="LinkLynx.Tests\**" />
+    <EmbeddedResource Remove="Src\Core\YamlBlueprints\**" />
     <EmbeddedResource Remove="Tests\**" />
     <None Remove="LinkLynx.Tests\**" />
+    <None Remove="Src\Core\YamlBlueprints\**" />
     <None Remove="Tests\**" />
   </ItemGroup>
 
@@ -41,7 +44,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Docs\" />
-    <Folder Include="Src\Core\YamlBlueprints\" />
     <Folder Include="Src\PublicAPI\Implementations\Helpers\" />
   </ItemGroup>
 </Project>

@@ -4,7 +4,6 @@ using LinkLynx.Core.Interfaces.Collections.Dispatchers;
 using LinkLynx.Core.Interfaces.Collections.Registries;
 using LinkLynx.Core.Interfaces.Utility.Debugging.Logging;
 using LinkLynx.Core.Interfaces.Utility.Dispatching;
-using LinkLynx.Core.Src.Core.Interfaces.Collections.Registries;
 using LinkLynx.Implementations.Collections.Pages.Logic;
 using System.Reflection;
 
@@ -12,7 +11,7 @@ namespace LinkLynx.Implementations.Utility.Dispatching
 {
     /// <summary>
     /// Responsible for automatically registering all joins at runtime.
-    /// Uses the [Join(Enum)] attribute to assign bindings to methods
+    /// Uses the [Join(Enum)] attribute to assign bindings to methods.
     /// </summary>
     public class AutoJoinRegistrar : IAutoJoinRegistrar
     {
@@ -55,7 +54,10 @@ namespace LinkLynx.Implementations.Utility.Dispatching
 
                     foreach (JoinAttribute joinAttr in joinAttributes)
                     {
-                        RegisterJoinBinding(joinAttr.LogicJoin, method, pageId);
+                        if(joinAttr.LogicJoin is Enum joinEnum)
+                        {
+                            RegisterJoinBinding(joinEnum, method, pageId);
+                        }
                     }
                 }
             }
@@ -69,40 +71,18 @@ namespace LinkLynx.Implementations.Utility.Dispatching
         /// <summary>
         /// Registers a single join binding with the system.
         /// </summary>
-        private void RegisterJoinBinding(object logicJoin, MethodInfo method, ushort pageId)
+        private void RegisterJoinBinding(Enum logicJoin, MethodInfo method, ushort pageId)
         {
-            switch (logicJoin)
+            consoleLogger.Log($"[AutoJoinRegistrar] Registering Join '{logicJoin}' on method '{method.Name}'");
+
+            if (!simpleReversePageRegistry.TryRegister(logicJoin, pageId))
             {
-                case Enum joinEnum:
+                consoleLogger.Log($"[AutoJoinRegistrar] Warning: Join '{logicJoin.ToString()}' is already registered to another page. Skipping registration on method '{method.Name}'. Skipping...");
 
-                    consoleLogger.Log($"[AutoJoinRegistrar] Registering Join '{joinEnum}' on method '{method.Name}'");
-
-                    if (!simpleReversePageRegistry.TryRegister(joinEnum, pageId))
-                    {
-                        consoleLogger.Log($"[AutoJoinRegistrar] Warning: Join '{joinEnum.ToString()}' is already registered to another page. Skipping registration on method '{method.Name}'. Skipping...");
-
-                        return;
-                    }
-
-                    dispatcherHelper.AddToDispatcher(joinEnum, BuildLambda(method));
-                    break;
-
-                case string contractJoin:
-
-                    consoleLogger.Log($"[AutoJoinRegistrar] Registering Join '{contractJoin}' on method '{method.Name}'");
-
-                    if (!contractReversePageRegistry.TryRegister(contractJoin, pageId))
-                    {
-                        consoleLogger.Log($"[AutoJoinRegistrar] Warning: Join '{contractJoin}' is already registered to another page. Skipping registration on method '{method.Name}'. Skipping...");
-                        return;
-                    }
-
-                    contractDispatcherHelper.TryAdd(contractJoin, BuildLambda(method));
-
-                    contractNameRegistry.TryRegister(contractJoin);
-
-                    break;
+                return;
             }
+
+            dispatcherHelper.AddToDispatcher(logicJoin, BuildLambda(method));
         }
 
         /// <summary>
