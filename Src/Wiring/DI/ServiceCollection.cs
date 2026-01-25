@@ -1,8 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace LinkLynx.Wiring.DI
+﻿namespace LinkLynx.Wiring.DI
 {
+    // This was really difficult to make. I wish I could use microsoft's built in DI but Crestron .NET Framework is too old :<<<<<<<
+
     /// <summary>
     /// Represents a collection of service descriptors used for configuring dependency injection.
     /// </summary>

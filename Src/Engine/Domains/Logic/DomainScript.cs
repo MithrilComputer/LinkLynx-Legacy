@@ -10,7 +10,7 @@ namespace LinkLynx.Implementations.Collections.Domains.Logic
         /// <summary>
         /// The <see cref="DomainManager"/> that this script is associated with.
         /// </summary>
-        public DomainManager ParentDomain { get; }
+        public DomainManager HomeDomain { get; }
 
         /// <summary>
         /// The constructor for the <see cref="DomainScript"/>.
@@ -20,7 +20,7 @@ namespace LinkLynx.Implementations.Collections.Domains.Logic
             if (parentDomain == null)
                 throw new ArgumentNullException(nameof(parentDomain), $"[DomainScript] Error: Cant make new domain script without assigning a valid Parent Domain!!");
 
-            ParentDomain = parentDomain;
+            HomeDomain = parentDomain;
         }
 
         /// <summary>

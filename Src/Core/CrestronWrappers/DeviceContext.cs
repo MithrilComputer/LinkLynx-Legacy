@@ -1,6 +1,4 @@
-﻿using Crestron.SimplSharpPro;
-
-namespace LinkLynx.Core.CrestronWrappers
+﻿namespace LinkLynx.Core.CrestronWrappers
 {
     /// <summary>
     /// A wrapper class that holds context information about a device.
@@ -10,13 +8,13 @@ namespace LinkLynx.Core.CrestronWrappers
         /// <summary>
         /// The device associated with this context.
         /// </summary>
-        public GenericDevice Device { get; private set; }
+        public object Device { get; private set; }
 
         /// <summary>
         /// The DeviceContext constructor.
         /// </summary>
         /// <param name="device">The device to assign to the context.</param>
-        public DeviceContext(GenericDevice device)
+        public DeviceContext(object device)
         {
             Device = device;
         }

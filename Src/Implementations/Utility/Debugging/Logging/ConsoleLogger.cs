@@ -7,7 +7,7 @@ namespace LinkLynx.Implementations.Utility.Debugging.Logging
     /// <summary>
     /// The main logging class in the framework, useful if Crestron console logging changes or later more advanced logging is introduced.
     /// </summary>
-    public sealed class ConsoleLogger : ILogger
+    internal sealed class ConsoleLogger : ILogger
     {
         /// <summary>
         /// The class constructor

@@ -52,7 +52,6 @@ namespace LinkLynx.Tests.SystemTests.Fixtures
             services.AddSingleton<ISerialJoinDispatcher, SerialDispatcher>();
 
             // Wiring / engine
-            services.AddSingleton<IJoinDispatcher, JoinDispatcher>();
             services.AddSingleton<IAutoJoinRegistrar, AutoJoinRegistrar>();
             services.AddSingleton<IJoinInstanceRouter, JoinInstanceRouter>();
             services.AddSingleton<IAutoRegisterScanner, AutoRegisterScanner>();

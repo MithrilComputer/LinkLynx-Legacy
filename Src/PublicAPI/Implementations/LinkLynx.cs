@@ -1,11 +1,15 @@
-﻿using Crestron.SimplSharpPro;
+﻿using Crestron.SimplSharp;
+using Crestron.SimplSharpPro;
 using Crestron.SimplSharpPro.DeviceSupport;
+using Crestron.SimplSharpPro.UI;
 using LinkLynx.Core.CrestronWrappers;
 using LinkLynx.Core.Interfaces.Collections.Pools;
 using LinkLynx.Core.Interfaces.Utility.Debugging.Logging;
 using LinkLynx.Core.Interfaces.Utility.Dispatching;
 using LinkLynx.Core.Interfaces.Wiring.Engine;
 using LinkLynx.Core.Options;
+using LinkLynx.Implementations.Utility.Debugging.Logging;
+using LinkLynx.PublicAPI.Globals;
 using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.Wiring.DI;
 
@@ -69,9 +73,13 @@ namespace LinkLynx.PublicAPI.Implementations
         /// <remarks>
         /// Safe to call multiple times; subsequent calls are no-ops.
         /// </remarks>
-        public ILinkLynx Initialize()
+        public ILinkLynx Initialize(CrestronControlSystem controlSystem)
         {
             consoleLogger.Log("[LinkLynx] Initializing Framework...");
+
+            Globals.ConsoleLogger.Initialize(consoleLogger);
+            CrestronRoot.Initialize(controlSystem);
+
             autoRegisterScanner.Run();
 
             SendSplash();

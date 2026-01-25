@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace LinkLynx.Core.Signals
+﻿namespace LinkLynx.Core.Signals
 {
     /// <summary>
     /// signal Type Enum (Avoid's Crestron change issues)

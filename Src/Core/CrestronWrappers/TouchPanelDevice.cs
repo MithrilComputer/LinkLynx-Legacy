@@ -56,8 +56,6 @@ namespace LinkLynx.Core.CrestronWrappers
         /// </summary>
         public DomainManager Domain { get; private set; }
 
-
-
         /// <summary>
         /// Unique Crestron device ID of the touchpanel.
         /// </summary>

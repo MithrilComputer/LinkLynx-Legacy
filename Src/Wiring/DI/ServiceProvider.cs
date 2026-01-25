@@ -3,6 +3,8 @@ using System.Reflection;
 
 namespace LinkLynx.Wiring.DI
 {
+    // This was really difficult to make. I wish I could use microsoft's built in DI but Crestron .NET Framework is too old :<<<<<<<
+
     /// <summary>
     /// This class is a simple service provider for resolving dependencies.
     /// </summary>
@@ -143,7 +145,7 @@ namespace LinkLynx.Wiring.DI
             }
             finally
             {
-                buildStack.Remove(implementationType); // pop
+                buildStack.Remove(implementationType); // Pop
             }
         }
 

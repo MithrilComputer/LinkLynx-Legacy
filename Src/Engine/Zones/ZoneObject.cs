@@ -83,5 +83,41 @@ namespace LinkLynx.Implementations.Collections.Zones
 
             return this;
         }
+
+        /// <summary>
+        /// Retrieves the room with the specified ID from the collection.
+        /// </summary>
+        /// <param name="id">The ID of the room to retrieve.</param>
+        /// <returns>The matching RoomObject if found; otherwise, null.</returns>
+        public RoomObject GetRoom(ushort id)
+        {
+            foreach (RoomObject room in rooms)
+            {
+                if (room.RoomID == id)
+                    return room;
+            }
+
+            logger.Log($"[ZoneObject, Name: {ZoneName}, ID: {ZoneID}] Warning: Can't find Room with ID: {id}");
+
+            return null;
+        }
+
+        /// <summary>
+        /// Retrieves a room with the specified name from the collection.
+        /// </summary>
+        /// <param name="name">The name of the room to retrieve.</param>
+        /// <returns>The matching RoomObject if found; otherwise, null.</returns>
+        public RoomObject GetRoom(string name)
+        {
+            foreach (RoomObject room in rooms)
+            {
+                if (room.RoomName == name)
+                    return room;
+            }
+
+            logger.Log($"[ZoneObject, Name: {ZoneName}, ID: {ZoneID}] Warning: Can't find Room with Name: {name}");
+
+            return null;
+        }
     }
 }
