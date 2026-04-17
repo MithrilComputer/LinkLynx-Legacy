@@ -33,7 +33,7 @@ namespace LinkLynx.Tests.SystemTests.Scenarios
             if (linkLynx == null)
                 Assert.Fail("LinkLynx Was null");
 
-            linkLynx?.Initialize();
+            linkLynx?.Initialize(null); //Null for testing
 
             TestContext.WriteLine($"Time elapsed to start LinkLynx: {stopwatch.Elapsed.TotalMilliseconds} ms");
 
@@ -77,7 +77,7 @@ namespace LinkLynx.Tests.SystemTests.Scenarios
             if (linkLynx == null)
                 Assert.Fail("LinkLynx Was null");
 
-            linkLynx?.Initialize();
+            linkLynx?.Initialize(null);
 
             TestContext.WriteLine($"Time elapsed to start LinkLynx: {stopwatch.Elapsed.TotalMilliseconds} ms");
 

@@ -75,10 +75,10 @@ namespace LinkLynx.PublicAPI.Implementations
         /// </remarks>
         public ILinkLynx Initialize(CrestronControlSystem controlSystem)
         {
-            consoleLogger.Log("[LinkLynx] Initializing Framework...");
-
             Globals.ConsoleLogger.Initialize(consoleLogger);
             CrestronRoot.Initialize(controlSystem);
+
+            consoleLogger.Log("[LinkLynx] Initializing Framework...");
 
             autoRegisterScanner.Run();
 

@@ -2,7 +2,7 @@
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 
-namespace LinkLynx.Tests.UnitTests.Dependency_Injection.Scenarios
+namespace LinkLynx.Tests.UnitTests.DI
 {
     [TestFixture]
     public class GeneralTests

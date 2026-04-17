@@ -21,7 +21,7 @@ namespace LinkLynx.PublicAPI.Interfaces
         /// Must be called before <see cref="RegisterPanel(BasicTriList)"/>.
         /// Safe to call multiple times; subsequent calls are no-ops.
         /// </remarks>
-        ILinkLynx Initialize();
+        ILinkLynx Initialize(CrestronControlSystem controlSystem);
 
         /// <summary>
         /// Registers a panel with the framework and creates its page logic group.

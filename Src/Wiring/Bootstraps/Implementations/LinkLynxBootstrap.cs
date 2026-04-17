@@ -9,6 +9,8 @@ using LinkLynx.Core.Interfaces.Wiring.Engine;
 using LinkLynx.Core.Options;
 using LinkLynx.Core.Src.Core.Interfaces.Utility.Factories;
 using LinkLynx.Core.Src.Implementations.Utility.Factories;
+using LinkLynx.Engine.Abstractions;
+using LinkLynx.Engine.Factories;
 using LinkLynx.Implementations.Collections.Dispatchers.SimpleSignals;
 using LinkLynx.Implementations.Collections.Pools;
 using LinkLynx.Implementations.Collections.Registries;
@@ -75,6 +77,11 @@ namespace LinkLynx.Wiring.Bootstraps.Implementations
             //LinkLynx
             services.AddSingleton(options);
             services.AddSingleton<ILinkLynx, PublicAPI.Implementations.LinkLynx>();
+
+            //Engine
+            services.AddSingleton<IZoneFactory, ZoneFactory>();
+            services.AddSingleton<IRoomFactory, RoomFactory>();
+            services.AddSingleton<IDomainFactory, DomainFactory>();
 
             return services.BuildServiceProvider();
         }

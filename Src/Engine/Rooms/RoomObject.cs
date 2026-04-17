@@ -58,13 +58,10 @@ namespace LinkLynx.Implementations.Collections.Rooms
         /// <summary>
         /// The constructor for the RoomObject class.
         /// </summary>
-        public RoomObject(ushort roomId, string roomName, ZoneObject parentZone, RoomScriptGroup scriptGroup, ILogger logger, RoomObject parentRoom = null)
+        public RoomObject(ushort roomId, string roomName, ZoneObject parentZone, ILogger logger, RoomObject parentRoom = null)
         {
             if (parentZone == null)
                 throw new ArgumentNullException(nameof(parentZone));
-
-            if (scriptGroup == null)
-                throw new ArgumentNullException(nameof(scriptGroup));
 
             if (logger == null)
                 throw new ArgumentNullException(nameof(logger));
@@ -74,7 +71,7 @@ namespace LinkLynx.Implementations.Collections.Rooms
 
             ParentZone = parentZone;
             ParentRoom = parentRoom;
-            ScriptGroup = scriptGroup;
+            ScriptGroup = new RoomScriptGroup(logger);
 
             this.logger = logger;
         }

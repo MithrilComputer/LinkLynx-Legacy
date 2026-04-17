@@ -28,7 +28,7 @@ namespace LinkLynx.Tests.SystemTests.Scenarios
             if (linkLynx == null)
                 Assert.Fail("LinkLynx Was null");
 
-            linkLynx?.Initialize();
+            linkLynx?.Initialize(null);
 
             TouchPanelDevice? nullPanel = null;
 
@@ -57,7 +57,7 @@ namespace LinkLynx.Tests.SystemTests.Scenarios
             if (linkLynx == null)
                 Assert.Fail("LinkLynx Was null");
 
-            linkLynx?.Initialize();
+            linkLynx?.Initialize(null);
 
             TouchPanelDevice panel = new TouchPanelDevice(0x03, true, "DuplicateTestPanel", logger);
 
