@@ -21,6 +21,5 @@ namespace LinkLynx.Implementations.Service.Domains
 
             this.zoneFactory = zoneFactory;
         }
-
     }
 }

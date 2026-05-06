@@ -145,5 +145,4 @@ namespace LinkLynx.Tests.UnitTests.DI
             B = b;
         }
     }
-
 }
