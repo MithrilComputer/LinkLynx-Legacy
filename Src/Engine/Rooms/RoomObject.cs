@@ -26,6 +26,11 @@ namespace LinkLynx.Implementations.Collections.Rooms
         public RoomScriptGroup ScriptGroup { get; }
 
         /// <summary>
+        /// A list of device contexts associated with this room. This can include any type of device, such as audio processors, lighting controllers, etc.
+        /// </summary>
+        public RoomAssetGroup AssetGroup { get; }
+
+        /// <summary>
         /// A list of child rooms contained within this room.
         /// </summary>
         private readonly List<RoomObject> childRooms = new List<RoomObject>();
@@ -44,11 +49,6 @@ namespace LinkLynx.Implementations.Collections.Rooms
         /// A list of touch panel devices associated with this room.
         /// </summary>
         private readonly List<TouchPanelDevice> touchPanels = new List<TouchPanelDevice>();
-
-        /// <summary>
-        /// A list of device contexts associated with this room.
-        /// </summary>
-        private readonly List<object> devices = new List<object>(); //TODO Replace this with a Dictionary<Type, List<object>> Later.
 
         /// <summary>
         /// The logger instance for logging messages.
@@ -74,6 +74,8 @@ namespace LinkLynx.Implementations.Collections.Rooms
             ScriptGroup = new RoomScriptGroup(logger);
 
             this.logger = logger;
+
+            AssetGroup = new RoomAssetGroup(logger);
         }
 
         /// <summary>
@@ -95,6 +97,14 @@ namespace LinkLynx.Implementations.Collections.Rooms
                 return this;
             }
 
+            if (childRooms.Contains(room))
+            {
+                logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Warning: Child Room already exists.");
+                return this;
+            }
+
+            room.ParentRoom = this;
+
             childRooms.Add(room);
 
             return this;
@@ -111,25 +121,64 @@ namespace LinkLynx.Implementations.Collections.Rooms
                 return this;
             }
 
+            if (!childRooms.Contains(room))
+            {
+                logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Warning: Child Room does not exist.");
+                return this;
+            }
+
+            room.ParentRoom = null;
+
             childRooms.Remove(room);
 
             return this;
         }
 
         /// <summary>
+        /// A read-only list of child rooms contained within this room.
+        /// </summary>
+        public IReadOnlyList<RoomObject> ChildRooms
+        {
+            get { return childRooms; }
+        }
+
+        /// <summary>
+        /// A read-only list of touch panel devices associated with this room.
+        /// </summary>
+        public IReadOnlyList<TouchPanelDevice> TouchPanels
+        {
+            get { return touchPanels; }
+        }
+
+        /// <summary>
         /// Adds a <see cref="TouchPanelDevice"/> to this room.
         /// </summary>
-        public RoomObject AddTouchPanel(TouchPanelDevice panel)
+        public TouchPanelDevice AddTouchPanel(TouchPanelDevice panel)
         {
             if (panel == null)
             {
                 logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Error: Can't add null Touch Panel Device");
-                return this;
+                return null;
+            }
+
+            if (touchPanels.Contains(panel))
+            {
+                logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Warning: Touch Panel Device already exists in room.");
+                return panel;
+            }
+
+            foreach (TouchPanelDevice existingPanel in touchPanels)
+            {
+                if (existingPanel.IPID == panel.IPID)
+                {
+                    logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Warning: Touch Panel with IPID {panel.IPID} already exists in room.");
+                    return existingPanel;
+                }
             }
 
             touchPanels.Add(panel);
 
-            return this;
+            return panel;
         }
 
         /// <summary>
@@ -155,7 +204,7 @@ namespace LinkLynx.Implementations.Collections.Rooms
         /// </summary>
         /// <typeparam name="T">The type of device to search for</typeparam>
         /// <returns>The first device found that matches the given Type.</returns>
-        public TouchPanelDevice GetTouchPanel<T>() where T : class
+        public TouchPanelDevice GetTouchPanelByWrappedType<T>() where T : class
         {
             foreach (TouchPanelDevice panel in touchPanels)
             {
@@ -173,9 +222,9 @@ namespace LinkLynx.Implementations.Collections.Rooms
         /// Gets a list of all <see cref="TouchPanelDevice"/> of the specified type from this room.
         /// </summary>
         /// <typeparam name="T">The type of panel to search for</typeparam>
-        /// <returns>The first device found that matches the given Type.</returns>
+        /// <returns>All touch panel devices whose wrapped BasicTriList matches the given type.</returns>
         /// <remarks>Checks the BasicTriList stored inside the <see cref="TouchPanelDevice"/> for the type of Touch Panel, so it will always return a <see cref="TouchPanelDevice"/></remarks>
-        public List<TouchPanelDevice> GetAllTouchPanels<T>() where T : class
+        public List<TouchPanelDevice> GetAllTouchPanelsByWrappedType<T>() where T : class
         {
             List<TouchPanelDevice> panels = new List<TouchPanelDevice>();
 
@@ -193,88 +242,21 @@ namespace LinkLynx.Implementations.Collections.Rooms
         /// <summary>
         /// Removes a touch panel device from this room.
         /// </summary>
-        public RoomObject RemoveTouchPanel(TouchPanelDevice panel)
+        public void RemoveTouchPanel(TouchPanelDevice panel)
         {
             if (panel == null)
             {
                 logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Error: Can't remove null Touch Panel Device");
-                return this;
+                return;
+            }
+
+            if (!touchPanels.Contains(panel))
+            {
+                logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Warning: Touch Panel Device does not exist in room.");
+                return;
             }
 
             touchPanels.Remove(panel);
-
-            return this;
-        }
-
-        /// <summary>
-        /// Adds a device context to this room.
-        /// </summary>
-        public RoomObject AddDevice(object device)
-        {
-            if (device == null)
-            {
-                logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Error: Can't Add a null Device");
-                return this;
-            }
-
-            devices.Add(device);
-
-            return this;
-        }
-
-        /// <summary>
-        /// Removes a device context from this room.
-        /// </summary>
-        public RoomObject RemoveDevice(object device)
-        {
-            if (device == null)
-            {
-                logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Error: Can't Remove a null Device");
-                return this;
-            }
-
-            devices.Remove(device);
-
-            return this;
-        }
-
-        /// <summary>
-        /// Gets a device of the specified type from this room.
-        /// </summary>
-        /// <typeparam name="T">The type of device to search for</typeparam>
-        /// <returns>The first device found that matches the given Type.</returns>
-        public T GetDevice<T>() where T : class
-        {
-            foreach (object device in devices)
-            {
-                if (device is T typedDevice)
-                {
-                    return typedDevice;
-                }
-            }
-
-            logger.Log($"[RoomObject, Name: {RoomName}, ID: {RoomID}] Warning: No device of type {typeof(T).Name} found in room.");
-            return null;
-        }
-
-        /// <summary>
-        /// Gets all devices of the specified type from this room.
-        /// </summary>
-        /// <typeparam name="T">The type of device to search for</typeparam>
-        /// <returns>A list of all found devices. Empty if none were found.</returns>
-        public List<T> GetAllDevices<T>() where T : class
-        {
-            List<T> foundDevices = new List<T>();
-
-            foreach (object device in devices)
-            {
-                if (device is T typedDevice)
-                {
-                    foundDevices.Add(typedDevice);
-                }
-            }
-
-            return foundDevices;
         }
     }
 }

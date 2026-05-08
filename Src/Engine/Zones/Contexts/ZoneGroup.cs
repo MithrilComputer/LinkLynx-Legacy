@@ -28,23 +28,6 @@ namespace LinkLynx.Core.Src.Implementations.Collections.Zones.Contexts
         }
 
         /// <summary>
-        /// The ZoneGroup Constructor.
-        /// </summary>
-        /// <exception cref="ArgumentNullException"></exception>
-        public ZoneGroup(ILogger logger, IEnumerable<ZoneObject> zones)
-        {
-            this.logger = logger;
-
-            if (zones == null)
-                throw new ArgumentNullException(nameof(zones), $"[ZoneGroup] Error: can't contstruct a ZoneGroup with a null zones argument!");
-
-            foreach (ZoneObject zone in zones)
-            {
-                AddZone(zone);
-            }
-        }
-
-        /// <summary>
         /// Adds a ZoneObject to the ZoneGroup.
         /// </summary>
         public void AddZone(ZoneObject zone)
@@ -83,6 +66,32 @@ namespace LinkLynx.Core.Src.Implementations.Collections.Zones.Contexts
             }
 
             zones.Remove(zone);
+        }
+
+        public ZoneObject GetZone(ushort zoneID)
+        {
+            foreach (ZoneObject zone in zones)
+            {
+                if (zone.ZoneID == zoneID)
+                    return zone;
+            }
+
+            logger.Log($"[ZoneGroup] Warning: Attempted to get a ZoneObject with ID: {zoneID} that does not exist in ZoneGroup.");
+
+            return null;
+        }
+
+        public ZoneObject GetZone(string zoneName)
+        {
+            foreach (ZoneObject zone in zones)
+            {
+                if (zone.ZoneName == zoneName)
+                    return zone;
+            }
+
+            logger.Log($"[ZoneGroup] Warning: Attempted to get a ZoneObject with Name: {zoneName} that does not exist in ZoneGroup.");
+
+            return null;
         }
     }
 }

@@ -86,7 +86,7 @@ namespace LinkLynx.Core.Src.Implementations.Collections.Rooms.Contexts
         /// <summary>
         /// Gets a <see cref="RoomObject"/> from the RoomGroup by its name.
         /// </summary>
-        public RoomObject GetRoomFromName(string roomName)
+        public RoomObject GetRoom(string roomName)
         {
             foreach (RoomObject room in rooms)
             {
@@ -104,7 +104,7 @@ namespace LinkLynx.Core.Src.Implementations.Collections.Rooms.Contexts
         /// <summary>
         /// Gets a <see cref="RoomObject"/> from the RoomGroup by its ID.
         /// </summary>
-        public RoomObject GetRoomFromID(ushort roomID)
+        public RoomObject GetRoom(ushort roomID)
         {
             foreach (RoomObject room in rooms)
             {

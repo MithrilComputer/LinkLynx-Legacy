@@ -2,6 +2,7 @@
 using LinkLynx.Core.Src.Implementations.Collections.Domains.Contexts;
 using LinkLynx.Core.Src.Implementations.Collections.Zones.Contexts;
 using LinkLynx.Engine.Abstractions;
+using LinkLynx.Implementations.Collections.Zones;
 
 namespace LinkLynx.Implementations.Service.Domains
 {
@@ -20,6 +21,21 @@ namespace LinkLynx.Implementations.Service.Domains
             ZoneGroup = new ZoneGroup(logger);
 
             this.zoneFactory = zoneFactory;
+        }
+
+        public ZoneObject CreateZone(ushort zoneID, string zoneName)
+        {
+            return zoneFactory.CreateEmptyZone(zoneID, zoneName, this);
+        }
+
+        public ZoneObject GetZone(ushort zoneID)
+        {
+            return ZoneGroup.GetZone(zoneID);
+        }
+
+        public ZoneObject GetZone(string zoneName)
+        {
+            return ZoneGroup.GetZone(zoneName);
         }
     }
 }
