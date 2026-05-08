@@ -115,16 +115,16 @@ namespace LinkLynx.Tests.UnitTests.DI
         }
     }
 
-    public class TestClass : ITestClass {}
+    public class TestClass : ITestClass { }
 
     public interface ITestClass { }
 
 
     public class Cage(IAnimal animal) { public IAnimal GetAnimal() { return animal; } }
 
-    public class Dog : IAnimal {}
+    public class Dog : IAnimal { }
 
-    public interface IAnimal {}
+    public interface IAnimal { }
 
 
     public interface IDepA { }

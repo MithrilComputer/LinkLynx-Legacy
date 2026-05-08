@@ -4,7 +4,7 @@
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <TargetFramework>net472</TargetFramework>
     <AssemblyName>LinkLynx</AssemblyName>
-    <RootNamespace>LinkLynx.Core</RootNamespace>
+    <RootNamespace>LinkLynx</RootNamespace>
     <OutputType>Library</OutputType>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Nullable>disable</Nullable>
@@ -15,16 +15,16 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="LinkLynx.Tests\**" />
-    <Compile Remove="Src\Core\YamlBlueprints\**" />
-    <Compile Remove="Src\PublicAPI\Implementations\Helpers\**" />
+    <Compile Remove="Core\YamlBlueprints\**" />
+    <Compile Remove="PublicAPI\Implementations\Helpers\**" />
     <Compile Remove="Tests\**" />
     <EmbeddedResource Remove="LinkLynx.Tests\**" />
-    <EmbeddedResource Remove="Src\Core\YamlBlueprints\**" />
-    <EmbeddedResource Remove="Src\PublicAPI\Implementations\Helpers\**" />
+    <EmbeddedResource Remove="Core\YamlBlueprints\**" />
+    <EmbeddedResource Remove="PublicAPI\Implementations\Helpers\**" />
     <EmbeddedResource Remove="Tests\**" />
     <None Remove="LinkLynx.Tests\**" />
-    <None Remove="Src\Core\YamlBlueprints\**" />
-    <None Remove="Src\PublicAPI\Implementations\Helpers\**" />
+    <None Remove="Core\YamlBlueprints\**" />
+    <None Remove="PublicAPI\Implementations\Helpers\**" />
     <None Remove="Tests\**" />
   </ItemGroup>
 

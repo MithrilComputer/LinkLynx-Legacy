@@ -1,6 +1,6 @@
 ﻿using LinkLynx.Core.CrestronWrappers;
-using LinkLynx.Core.Interfaces.Utility.Debugging.Logging;
-using LinkLynx.Core.Options;
+using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Options;
 using LinkLynx.Core.Signals;
 using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.Tests.GeneralFixtures;

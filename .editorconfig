@@ -80,7 +80,8 @@ dotnet_naming_style.pascal_case.required_prefix =
 dotnet_naming_style.pascal_case.required_suffix = 
 dotnet_naming_style.pascal_case.word_separator = 
 dotnet_naming_style.pascal_case.capitalization = pascal_case
-dotnet_style_namespace_match_folder = false:suggestion
+dotnet_style_namespace_match_folder = true:warning
+dotnet_diagnostic.IDE0130.severity = warning
 
 # Disable simplify suggestions (IDE and RCS simplifications)
 
@@ -107,4 +108,6 @@ dotnet_diagnostic.RCS1214.severity = none
 
 # Roslynator: Use primary constructor
 dotnet_diagnostic.IDE0290.severity = none
+dotnet_style_prefer_auto_properties = true:silent
+dotnet_style_object_initializer = true:suggestion
 

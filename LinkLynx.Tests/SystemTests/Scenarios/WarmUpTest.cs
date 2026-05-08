@@ -1,7 +1,7 @@
 ﻿using Independentsoft.Exchange;
 using LinkLynx.Core.CrestronWrappers;
-using LinkLynx.Core.Interfaces.Utility.Debugging.Logging;
-using LinkLynx.Core.Options;
+using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Options;
 using LinkLynx.Core.Signals;
 using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.Tests.GeneralFixtures;
@@ -105,7 +105,7 @@ namespace LinkLynx.Tests.SystemTests.Scenarios
             }
 
             TestContext.WriteLine($"Time elapsed to handle signals for {panels.Length} panel: {stopwatch.Elapsed.TotalMilliseconds} ms");
-            
+
             linkLynx?.SetPanelToDefaultState(panels[0]); // Sets the TestPage.NumberOfCalls to zero
 
             stopwatch.Restart();

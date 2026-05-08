@@ -1,5 +1,5 @@
 ﻿using LinkLynx.Core.CrestronWrappers;
-using LinkLynx.Core.Interfaces.Utility.Debugging.Logging;
+using LinkLynx.Debuging.Abstractions.Logging;
 
 namespace LinkLynx.Tests.GeneralMocks
 {

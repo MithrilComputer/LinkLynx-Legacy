@@ -1,4 +1,4 @@
-﻿using LinkLynx.Core.Options;
+﻿using LinkLynx.Options;
 using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.Wiring.DI;
 
