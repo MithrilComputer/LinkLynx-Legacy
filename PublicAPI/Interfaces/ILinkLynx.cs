@@ -1,6 +1,7 @@
 ﻿using Crestron.SimplSharpPro;
 using Crestron.SimplSharpPro.DeviceSupport;
 using LinkLynx.Core.CrestronWrappers;
+using LinkLynx.Engine.Abstractions.Service;
 using LinkLynx.Engine.Service.Domains;
 
 namespace LinkLynx.PublicAPI.Interfaces
@@ -17,7 +18,7 @@ namespace LinkLynx.PublicAPI.Interfaces
         /// <summary>
         /// The entry point for accessing domain-level services and logic. This property provides access to the <see cref="DomainManager"/>
         /// </summary>
-        public DomainManager Domain { get; }
+        public IDomainManager Domain { get; }
 
         /// <summary>
         /// Scans loaded assemblies for page classes, registers page factories,

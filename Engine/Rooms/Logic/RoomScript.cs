@@ -1,12 +1,9 @@
-﻿using LinkLynx.Engine.Rooms;
-using LinkLynx.Engine.Rooms;
-
-namespace LinkLynx.Engine.Rooms.Logic
+﻿namespace LinkLynx.Engine.Rooms.Logic
 {
     /// <summary>
     /// A base class for creating custom room scripts that define specific behaviors and logic for a RoomObject.
     /// </summary>
-    public abstract class RoomScript
+    public abstract class RoomScript : IDisposable
     {
         /// <summary>
         /// The parent room that this script is associated with.
@@ -16,7 +13,7 @@ namespace LinkLynx.Engine.Rooms.Logic
         /// <summary>
         /// Initialization function called after the system is built.
         /// </summary>
-        public virtual void Initialize() { }
+        public abstract void Initialize();
 
         /// <summary>
         /// The RoomScript Constructor.
@@ -29,5 +26,18 @@ namespace LinkLynx.Engine.Rooms.Logic
 
             ParentRoom = parentRoom;
         }
+
+        /// <summary>
+        /// Disposes of the ZoneScript, allowing for cleanup of resources and references.
+        /// </summary>
+        public void Dispose()
+        {
+            OnDispose();
+        }
+
+        /// <summary>
+        /// Called when the ZoneScript is being disposed. Override this method to implement custom cleanup logic.
+        /// </summary>
+        protected abstract void OnDispose();
     }
 }

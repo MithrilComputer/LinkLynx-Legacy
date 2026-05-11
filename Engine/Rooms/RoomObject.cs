@@ -8,7 +8,7 @@ namespace LinkLynx.Engine.Rooms
     /// <summary>
     /// The RoomObject class represents a room within a zone, containing properties and methods to manage its state, scripts, devices, and child rooms.
     /// </summary>
-    public class RoomObject
+    public sealed class RoomObject : IDisposable
     {
         /// <summary>
         /// The unique identifier for this room.
@@ -71,19 +71,11 @@ namespace LinkLynx.Engine.Rooms
 
             ParentZone = parentZone;
             ParentRoom = parentRoom;
-            ScriptGroup = new RoomScriptGroup(logger);
+            ScriptGroup = new RoomScriptGroup(logger, this);
 
             this.logger = logger;
 
             AssetGroup = new RoomAssetGroup(logger);
-        }
-
-        /// <summary>
-        /// Initializes the room by invoking the Initialize method on each script in the ScriptGroup.
-        /// </summary>
-        public virtual void Initialize()
-        {
-            ScriptGroup.InitializeRoomScripts();
         }
 
         /// <summary>
@@ -257,6 +249,30 @@ namespace LinkLynx.Engine.Rooms
             }
 
             touchPanels.Remove(panel);
+        }
+
+        /// <summary>
+        /// Disposes of this room and all of its child rooms, touch panel devices, and associated resources.
+        /// </summary>
+        public void Dispose()
+        {
+            foreach (RoomObject child in childRooms)
+            {
+                child.Dispose();
+            }
+
+            /* TODO, figure out Touchpanel stuff
+            foreach (TouchPanelDevice panel in touchPanels)
+            {
+                panel.Dispose();
+            }
+            */
+
+            ScriptGroup.Dispose();
+            AssetGroup.Dispose();
+
+            touchPanels.Clear();
+            childRooms.Clear();
         }
     }
 }

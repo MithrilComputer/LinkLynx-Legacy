@@ -1,7 +1,5 @@
-﻿using LinkLynx.Engine.Rooms;
-using LinkLynx.Debuging.Abstractions.Logging;
-using LinkLynx.Engine.Factories;
-using LinkLynx.Engine.Abstractions.Factories;
+﻿using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Engine.Abstractions.Rooms.Factories;
 using LinkLynx.Engine.Zones;
 
 namespace LinkLynx.Engine.Rooms.Contexts
@@ -9,7 +7,7 @@ namespace LinkLynx.Engine.Rooms.Contexts
     /// <summary>
     /// The RoomGroup class manages a collection of <see cref="RoomObject"/> instances, providing methods to add, remove, and retrieve rooms by name or ID.
     /// </summary>
-    public sealed class RoomGroup
+    public sealed class RoomGroup : IDisposable
     {
         /// <summary>
         /// The rooms contained in the RoomGroup.
@@ -107,6 +105,16 @@ namespace LinkLynx.Engine.Rooms.Contexts
             logger.Log($"[RoomGroup] Warning: Room with ID '{roomID}' not found in RoomGroup.");
 
             return null;
+        }
+
+        public void Dispose()
+        {
+            foreach (RoomObject room in rooms)
+            {
+                room.Dispose();
+            }
+
+            rooms.Clear();
         }
     }
 }

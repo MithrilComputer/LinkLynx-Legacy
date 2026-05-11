@@ -1,6 +1,5 @@
 ﻿using LinkLynx.Options;
 using LinkLynx.PublicAPI.Interfaces;
-using LinkLynx.Tests.SystemTests.Fixtures;
 using LinkLynx.Wiring.DI;
 
 namespace LinkLynx.Tests.GeneralFixtures

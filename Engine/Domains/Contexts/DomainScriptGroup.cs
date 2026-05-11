@@ -51,7 +51,7 @@ namespace LinkLynx.Engine.Domains.Contexts
         }
 
         /// <summary>
-        /// Removes a script from the DomainScriptGroup.
+        /// Removes and disposes a <see cref="DomainScript"/> from the group.
         /// </summary>
         public void RemoveScript(DomainScript script)
         {
@@ -68,6 +68,8 @@ namespace LinkLynx.Engine.Domains.Contexts
             }
 
             scripts.Remove(script);
+
+            script.Dispose();
         }
 
         /// <summary>

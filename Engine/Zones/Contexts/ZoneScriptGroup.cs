@@ -1,4 +1,6 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Engine.Abstractions.Zones.Factories;
+using LinkLynx.Engine.Zones.Factories;
 using LinkLynx.Engine.Zones.Logic;
 
 namespace LinkLynx.Engine.Zones.Contexts
@@ -6,7 +8,7 @@ namespace LinkLynx.Engine.Zones.Contexts
     /// <summary>
     /// The pool of <see cref="ZoneScript"/>s assigned to a specific <see cref="ZoneObject"/>.
     /// </summary>
-    public sealed class ZoneScriptGroup
+    public sealed class ZoneScriptGroup : IDisposable
     {
         /// <summary>
         /// A list of all <see cref="ZoneScript"/>s in the pool.
@@ -19,27 +21,18 @@ namespace LinkLynx.Engine.Zones.Contexts
         private readonly ILogger logger;
 
         /// <summary>
-        /// Constructor for a <see cref="ZoneScriptGroup"/>.
+        /// A factory for creating <see cref="ZoneScript"/> instances within the zone script group.
         /// </summary>
-        public ZoneScriptGroup(ILogger logger)
-        {
-            this.logger = logger;
-        }
+        private readonly IZoneScriptFactory zoneScriptFactory;
 
         /// <summary>
         /// Constructor for a <see cref="ZoneScriptGroup"/>.
         /// </summary>
-        public ZoneScriptGroup(ILogger logger, IEnumerable<ZoneScript> initialScripts)
+        public ZoneScriptGroup(ILogger logger, ZoneObject parentZone)
         {
             this.logger = logger;
 
-            if (initialScripts == null)
-                throw new ArgumentNullException(nameof(initialScripts), $"[ZoneScriptGroup] Error: Attempted to initialize ZoneScriptGroup with null initialScripts list.");
-
-            foreach (ZoneScript script in initialScripts)
-            {
-                AddScript(script);
-            }
+            zoneScriptFactory = new ZoneScriptFactory(parentZone);
         }
 
         /// <summary>
@@ -54,28 +47,23 @@ namespace LinkLynx.Engine.Zones.Contexts
         }
 
         /// <summary>
-        /// Adds a <see cref="ZoneScript"/> to the pool.
+        /// Creates and adds a typed <see cref="ZoneScript"/> to the pool.
         /// </summary>
-        public void AddScript(ZoneScript script)
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        public ZoneScript AddScript<T>() where T : ZoneScript
         {
-            if (script == null)
-            {
-                logger.Log("[] Warning: Attempted to add a null ZoneScript to the ZoneScriptGroup.");
-                return;
-            }
-
-            if (scripts.Contains(script))
-            {
-                logger.Log("Attempted to add a ZoneScript that is already in the ZoneScriptGroup.");
-                return;
-            }
+            ZoneScript script = zoneScriptFactory.CreateScript<T>();
 
             scripts.Add(script);
+
+            script.Initialize();
+
+            return script;
         }
 
-
         /// <summary>
-        /// Adds a <see cref="ZoneScript"/> to the pool.
+        /// Removes and disposes a <see cref="ZoneScript"/> from the group.
         /// </summary>
         public void RemoveScript(ZoneScript script)
         {
@@ -92,6 +80,8 @@ namespace LinkLynx.Engine.Zones.Contexts
             }
 
             scripts.Remove(script);
+
+            script.Dispose();
         }
 
         /// <summary>
@@ -124,6 +114,16 @@ namespace LinkLynx.Engine.Zones.Contexts
             }
 
             return values;
+        }
+
+        public void Dispose()
+        {
+            foreach (ZoneScript script in scripts)
+            {
+                script.Dispose();
+            }
+
+            scripts.Clear();
         }
     }
 }

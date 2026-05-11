@@ -5,7 +5,7 @@ namespace LinkLynx.Engine.Rooms.Contexts
     /// <summary>
     /// A collection of RoomAsset instances assigned to a specific RoomObject.
     /// </summary>
-    public sealed class RoomAssetGroup
+    public sealed class RoomAssetGroup : IDisposable
     {
         /// <summary>
         /// The assets assigned to the room.
@@ -86,6 +86,8 @@ namespace LinkLynx.Engine.Rooms.Contexts
             }
 
             assets.Remove(asset);
+
+            asset.Dispose();
         }
 
         /// <summary>
@@ -108,6 +110,8 @@ namespace LinkLynx.Engine.Rooms.Contexts
             }
 
             assets.Remove(asset);
+
+            asset.Dispose();
         }
 
         /// <summary>
@@ -124,6 +128,8 @@ namespace LinkLynx.Engine.Rooms.Contexts
             }
 
             assets.Remove(asset);
+
+            asset.Dispose();
         }
 
         /// <summary>
@@ -228,6 +234,16 @@ namespace LinkLynx.Engine.Rooms.Contexts
             logger.Log($"[RoomAssetGroup] Warning: RoomAsset with id '{id}' exists, but is not of type '{typeof(T).Name}'.");
 
             return null;
+        }
+
+        public void Dispose()
+        {
+            foreach (RoomAsset asset in assets)
+            {
+                asset.Dispose();
+            }
+
+            assets.Clear();
         }
     }
 }

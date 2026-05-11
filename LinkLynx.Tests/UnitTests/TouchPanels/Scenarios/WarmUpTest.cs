@@ -1,14 +1,13 @@
 ﻿using Independentsoft.Exchange;
 using LinkLynx.Core.CrestronWrappers;
+using LinkLynx.Core.Signals;
 using LinkLynx.Debuging.Abstractions.Logging;
 using LinkLynx.Options;
-using LinkLynx.Core.Signals;
 using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.Tests.GeneralFixtures;
 using LinkLynx.Tests.GeneralMocks;
-using LinkLynx.Tests.SystemTests.Fixtures;
-using LinkLynx.Tests.SystemTests.Mocks;
 using NUnit.Framework;
+using LinkLynx.Tests.UnitTests.TouchPanels.Mocks;
 
 namespace LinkLynx.Tests.UnitTests.TouchPanels.Scenarios
 {

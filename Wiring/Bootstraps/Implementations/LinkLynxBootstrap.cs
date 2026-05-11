@@ -1,7 +1,13 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
 using LinkLynx.Debuging.Utilities.Logging;
-using LinkLynx.Engine.Abstractions.Factories;
-using LinkLynx.Engine.Factories;
+using LinkLynx.Engine.Abstractions.Domain.Factories;
+using LinkLynx.Engine.Abstractions.Rooms.Factories;
+using LinkLynx.Engine.Abstractions.Service;
+using LinkLynx.Engine.Abstractions.Zones.Factories;
+using LinkLynx.Engine.Domains.Factories;
+using LinkLynx.Engine.Rooms.Factories;
+using LinkLynx.Engine.Service.Domains;
+using LinkLynx.Engine.Zones.Factories;
 using LinkLynx.Options;
 using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.SignalRouting.Abstractions.Collections.Dispatchers;
@@ -80,6 +86,8 @@ namespace LinkLynx.Wiring.Bootstraps.Implementations
             services.AddSingleton<IZoneFactory, ZoneFactory>();
             services.AddSingleton<IRoomFactory, RoomFactory>();
             services.AddSingleton<IDomainFactory, DomainFactory>();
+
+            services.AddSingleton<IDomainManager, DomainManager>();
 
             return services.BuildServiceProvider();
         }

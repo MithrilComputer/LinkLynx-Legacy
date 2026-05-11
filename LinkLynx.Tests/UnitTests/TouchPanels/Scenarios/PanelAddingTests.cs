@@ -5,7 +5,6 @@ using LinkLynx.Core.Signals;
 using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.Tests.GeneralFixtures;
 using LinkLynx.Tests.GeneralMocks;
-using LinkLynx.Tests.SystemTests.Fixtures;
 using LinkLynx.Wiring.DI;
 using NUnit.Framework;
 

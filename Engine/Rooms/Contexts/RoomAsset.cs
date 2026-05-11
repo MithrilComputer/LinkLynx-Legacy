@@ -3,7 +3,7 @@
     /// <summary>
     /// Represents an object, device, driver, service, or other asset assigned to a room.
     /// </summary>
-    public sealed class RoomAsset
+    public sealed class RoomAsset : IDisposable
     {
         /// <summary>
         /// The readable name assigned to the asset.
@@ -26,6 +26,16 @@
         public Type AssetType { get; private set; }
 
         /// <summary>
+        /// The IDisposable instance of the stored object, if it implements IDisposable. This will be disposed when the RoomAsset is disposed.
+        /// </summary>
+        private readonly IDisposable disposableInstance;
+
+        /// <summary>
+        /// if the RoomAsset has been disposed. Used to prevent multiple disposals and to check if the asset is still valid.
+        /// </summary>
+        public bool IsDisposed { get; private set; } = false;
+
+        /// <summary>
         /// Creates a new RoomAsset.
         /// </summary>
         public RoomAsset(string name, ushort id, object instance)
@@ -40,6 +50,22 @@
             Id = id;
             Instance = instance;
             AssetType = instance.GetType();
+
+            if (instance is IDisposable disposable)
+                disposableInstance = disposable;
+        }
+
+        /// <summary>
+        /// Disposes the RoomAsset, disposing the stored instance if it implements IDisposable and marking the asset as disposed to prevent further use.
+        /// </summary>
+        public void Dispose()
+        {
+            if (IsDisposed)
+                return;
+
+            IsDisposed = true;
+
+            disposableInstance?.Dispose();
         }
     }
 }

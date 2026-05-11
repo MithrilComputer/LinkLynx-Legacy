@@ -11,6 +11,11 @@ namespace LinkLynx.Engine.Domains.Logic
         /// The <see cref="DomainManager"/> that this script is associated with.
         /// </summary>
         public DomainManager HomeDomain { get; }
+        
+        /// <summary>
+        /// Initialization function called after the system is built.
+        /// </summary>
+        public abstract void Initialize();
 
         /// <summary>
         /// The constructor for the <see cref="DomainScript"/>.
@@ -24,16 +29,16 @@ namespace LinkLynx.Engine.Domains.Logic
         }
 
         /// <summary>
-        /// Initialization function called after the system is built.
+        /// Disposes of the ZoneScript, allowing for cleanup of resources and references.
         /// </summary>
-        public virtual void Initialize()
+        public void Dispose()
         {
-
+            OnDispose();
         }
 
-        public virtual void Dispose()
-        {
-
-        }
+        /// <summary>
+        /// Called when the ZoneScript is being disposed. Override this method to implement custom cleanup logic.
+        /// </summary>
+        protected abstract void OnDispose();
     }
 }

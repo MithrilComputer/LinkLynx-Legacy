@@ -1,6 +1,5 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
-using LinkLynx.Engine.Abstractions.Factories;
-using LinkLynx.Engine.Rooms;
+using LinkLynx.Engine.Abstractions.Rooms.Factories;
 using LinkLynx.Engine.Zones;
 
 namespace LinkLynx.Engine.Rooms.Factories

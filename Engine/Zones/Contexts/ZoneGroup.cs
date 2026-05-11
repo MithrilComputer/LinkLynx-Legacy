@@ -1,5 +1,5 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
-using LinkLynx.Engine.Abstractions.Factories;
+using LinkLynx.Engine.Abstractions.Zones.Factories;
 using LinkLynx.Engine.Service.Domains;
 
 namespace LinkLynx.Engine.Zones.Contexts

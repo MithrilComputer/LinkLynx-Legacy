@@ -1,13 +1,12 @@
 ﻿using Independentsoft.Exchange;
 using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Engine.Abstractions.Service;
 using LinkLynx.Engine.Rooms;
 using LinkLynx.Engine.Service.Domains;
 using LinkLynx.Engine.Zones;
-using LinkLynx.Engine.Zones.Contexts;
 using LinkLynx.Options;
 using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.Tests.GeneralFixtures;
-using LinkLynx.Tests.SystemTests.Fixtures;
 using LinkLynx.Wiring.DI;
 using NUnit.Framework;
 
@@ -40,7 +39,7 @@ namespace LinkLynx.Tests.UnitTests.Engine.Scenarios
 
             linkLynx?.Initialize(null);
 
-            DomainManager domainManager = linkLynx.Domain;
+            IDomainManager domainManager = linkLynx.Domain;
 
             ZoneObject testZone = domainManager.ZoneGroup.CreateNewZone(0, "TestZone");
 

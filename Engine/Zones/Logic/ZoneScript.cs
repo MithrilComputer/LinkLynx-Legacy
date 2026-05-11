@@ -3,7 +3,8 @@
     /// <summary>
     /// A base class for creating custom zone scripts that define specific behaviors and logic for a ZoneObject.
     /// </summary>
-    public abstract class ZoneScript
+    /// <remarks>Do not create a public constructor on child classes. Use <see cref="Initialize"/> Instead</remarks>
+    public abstract class ZoneScript : IDisposable
     {
         /// <summary>
         /// The parent zone that this script is associated with.
@@ -13,7 +14,7 @@
         /// <summary>
         /// Initialization function called after the system is built.
         /// </summary>
-        public virtual void Initialize() { }
+        public abstract void Initialize();
 
         /// <summary>
         /// The constructor for a ZoneScript.
@@ -25,5 +26,18 @@
 
             ParentZone = parentZone;
         }
+
+        /// <summary>
+        /// Disposes of the ZoneScript, allowing for cleanup of resources and references.
+        /// </summary>
+        public void Dispose()
+        {
+            OnDispose();
+        }
+
+        /// <summary>
+        /// Called when the ZoneScript is being disposed. Override this method to implement custom cleanup logic.
+        /// </summary>
+        protected abstract void OnDispose();
     }
 }

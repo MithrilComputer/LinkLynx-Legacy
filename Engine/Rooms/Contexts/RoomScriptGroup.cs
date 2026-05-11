@@ -1,4 +1,6 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Engine.Abstractions.Rooms.Factories;
+using LinkLynx.Engine.Rooms.Factories;
 using LinkLynx.Engine.Rooms.Logic;
 
 namespace LinkLynx.Engine.Rooms.Contexts
@@ -6,7 +8,7 @@ namespace LinkLynx.Engine.Rooms.Contexts
     /// <summary>
     /// A collection of RoomScript instances assigned to a specific RoomObject.
     /// </summary>
-    public sealed class RoomScriptGroup
+    public sealed class RoomScriptGroup : IDisposable
     {
         /// <summary>
         /// The scripts assigned to the room.
@@ -19,52 +21,36 @@ namespace LinkLynx.Engine.Rooms.Contexts
         private readonly ILogger logger;
 
         /// <summary>
-        /// The RoomScriptGroup Constructor.
+        /// For creating RoomScript instances for the RoomScriptGroup.
         /// </summary>
-        public RoomScriptGroup(ILogger logger)
-        {
-            this.logger = logger;
-        }
+        private readonly IRoomScriptFactory scriptFactory;
 
         /// <summary>
         /// The RoomScriptGroup Constructor.
         /// </summary>
-        /// <exception cref="ArgumentNullException"></exception>
-        public RoomScriptGroup(ILogger logger, IEnumerable<RoomScript> scripts)
+        public RoomScriptGroup(ILogger logger, RoomObject parentRoom)
         {
             this.logger = logger;
 
-            if (scripts == null)
-                throw new ArgumentNullException(nameof(scripts), $"[RoomScriptGroup] Error: Attempted to initialize RoomScriptGroup with null scripts list.");
-
-            foreach (RoomScript script in scripts)
-            {
-                AddScript(script);
-            }
+            scriptFactory = new RoomScriptFactory(parentRoom);
         }
 
         /// <summary>
-        /// Adds a <see cref="RoomScript"/> to the pool.
+        /// Creates, adds, and initializes a <see cref="RoomScript"/> of the specified type to the group.
         /// </summary>
-        public void AddScript(RoomScript script) //TODO Swap soon with a script factory system that creates scripts based on a type and parameters, rather than adding pre-initialized scripts to the group.
+        public T AddScript<T>() where T : RoomScript
         {
-            if (script == null)
-            {
-                logger.Log($"[RoomScriptGroup] Warning: Attempted to add null RoomScript to RoomScriptGroup.");
-                return;
-            }
+            T newScript = scriptFactory.CreateRoomScript<T>();
 
-            if (scripts.Contains(script))
-            {
-                logger.Log($"[RoomScriptGroup] Warning: Attempted to add RoomScript that already exists in RoomScriptGroup.");
-                return;
-            }
+            scripts.Add(newScript);
 
-            scripts.Add(script);
+            newScript.Initialize();
+
+            return newScript;
         }
 
         /// <summary>
-        /// Removes a <see cref="RoomScript"/> from the pool.
+        /// Removes and disposes a <see cref="RoomScript"/> from the group.
         /// </summary>
         public void RemoveScript(RoomScript script)
         {
@@ -81,17 +67,8 @@ namespace LinkLynx.Engine.Rooms.Contexts
             }
 
             scripts.Remove(script);
-        }
 
-        /// <summary>
-        /// Initializes all <see cref="RoomScript"/>s in the pool.
-        /// </summary>
-        public void InitializeRoomScripts()
-        {
-            foreach (RoomScript script in scripts)
-            {
-                script.Initialize();
-            }
+            script.Dispose();
         }
 
         /// <summary>
@@ -124,6 +101,16 @@ namespace LinkLynx.Engine.Rooms.Contexts
             }
 
             return values;
+        }
+
+        public void Dispose()
+        {
+            foreach (RoomScript script in scripts)
+            {
+                script.Dispose();
+            }
+
+            scripts.Clear();
         }
     }
 }

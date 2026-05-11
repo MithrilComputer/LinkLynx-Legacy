@@ -1,6 +1,5 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
-using LinkLynx.Engine.Abstractions.Factories;
-using LinkLynx.Engine.Rooms;
+using LinkLynx.Engine.Abstractions.Rooms.Factories;
 using LinkLynx.Engine.Rooms.Contexts;
 using LinkLynx.Engine.Service.Domains;
 using LinkLynx.Engine.Zones.Contexts;
@@ -10,7 +9,7 @@ namespace LinkLynx.Engine.Zones
     /// <summary>
     /// The ZoneObject class represents a zone within the system, containing properties and methods to manage its state and associated logic and rooms.
     /// </summary>
-    public class ZoneObject : IDisposable
+    public sealed class ZoneObject : IDisposable
     {
         /// <summary>
         /// The name of the Zone.
@@ -59,9 +58,12 @@ namespace LinkLynx.Engine.Zones
             this.logger = logger;
 
             RoomGroup = new RoomGroup(logger, roomFactory, this);
-            ScriptGroup = new ZoneScriptGroup(logger);
+            ScriptGroup = new ZoneScriptGroup(logger, this);
         }
 
+        /// <summary>
+        /// Disposes of the ZoneObject, including its ScriptGroup and RoomGroup.
+        /// </summary>
         public void Dispose()
         {
             ScriptGroup.Dispose();

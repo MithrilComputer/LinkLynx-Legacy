@@ -2,8 +2,7 @@
 using Crestron.SimplSharpPro.DeviceSupport;
 using LinkLynx.Core.CrestronWrappers;
 using LinkLynx.Debuging.Abstractions.Logging;
-using LinkLynx.Engine.Abstractions.Factories;
-using LinkLynx.Engine.Service.Domains;
+using LinkLynx.Engine.Abstractions.Service;
 using LinkLynx.Options;
 using LinkLynx.PublicAPI.Globals;
 using LinkLynx.PublicAPI.Interfaces;
@@ -35,8 +34,6 @@ namespace LinkLynx.PublicAPI.Implementations
 
         private readonly IPanelPool panelPool;
 
-        private readonly IDomainFactory domainFactory;
-
         private readonly bool autoRegisterPanelsToControlSystem;
 
         private readonly ServiceProvider serviceProvider;
@@ -44,7 +41,7 @@ namespace LinkLynx.PublicAPI.Implementations
         /// <summary>
         /// Entry point for managing domains within the LinkLynx framework. Provides access to domain-related functionality and services.
         /// </summary>
-        public DomainManager Domain { get; private set; }
+        public IDomainManager Domain { get; private set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="LinkLynx"/> class with the specified dependencies and
@@ -59,7 +56,7 @@ namespace LinkLynx.PublicAPI.Implementations
         /// <param name="options">The LinkLynx build options <see
         /// langword="true"/> to enable automatic registration; otherwise, <see langword="false"/>.</param>
         /// <param name="panelPool">The <see cref="IPanelPool"/> instance that manages the pool of panels.</param>
-        internal LinkLynx(ServiceProvider serviceProvider, ILogger consoleLogger, IAutoRegisterScanner autoRegisterScanner, IPanelScriptGroupPool logicGroupPool, IJoinInstanceRouter joinInstanceRouter, LinkLynxBuildOptions options, IPanelPool panelPool, IDomainFactory domainFactory)
+        internal LinkLynx(ServiceProvider serviceProvider, ILogger consoleLogger, IAutoRegisterScanner autoRegisterScanner, IPanelScriptGroupPool logicGroupPool, IJoinInstanceRouter joinInstanceRouter, LinkLynxBuildOptions options, IPanelPool panelPool, IDomainManager domainManager)
         {
             this.consoleLogger = consoleLogger;
             this.autoRegisterScanner = autoRegisterScanner;
@@ -69,7 +66,7 @@ namespace LinkLynx.PublicAPI.Implementations
             this.panelPool = panelPool;
             this.serviceProvider = serviceProvider;
 
-            Domain = domainFactory.GetDomain();
+            Domain = domainManager;
 
             autoRegisterPanelsToControlSystem = options.AutoRegisterPanelsToControlSystem;
         }

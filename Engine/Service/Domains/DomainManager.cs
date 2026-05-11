@@ -1,4 +1,5 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Engine.Abstractions.Service;
 using LinkLynx.Engine.Abstractions.Zones.Factories;
 using LinkLynx.Engine.Domains.Contexts;
 using LinkLynx.Engine.Zones;
@@ -9,7 +10,7 @@ namespace LinkLynx.Engine.Service.Domains
     /// <summary>
     /// The domain manager's job is to manage the domain. It is responsible for creating and managing zones, as well as providing access to the domain's script group and zone group. The domain manager serves as the central point of control for the domain, allowing other components to interact with zones and scripts within the domain.
     /// </summary>
-    public class DomainManager : IDisposable
+    public sealed class DomainManager : IDomainManager
     {
         /// <summary>
         /// All the domain's scripts are stored in the domain script group.
@@ -31,7 +32,7 @@ namespace LinkLynx.Engine.Service.Domains
         /// </summary>
         internal DomainManager(ILogger logger, IZoneFactory zoneFactory)
         {
-            ScriptGroup = new DomainScriptGroup(logger);
+            ScriptGroup = new DomainScriptGroup(logger, this);
 
             ZoneGroup = new ZoneGroup(logger, zoneFactory, this);
 
@@ -71,6 +72,9 @@ namespace LinkLynx.Engine.Service.Domains
             return ZoneGroup.GetZone(zoneName);
         }
 
+        /// <summary>
+        /// Disposes of the complete Domain, including all rooms, zones and, scripts within the domain.
+        /// </summary>
         public void Dispose()
         {
             ScriptGroup.Dispose();
