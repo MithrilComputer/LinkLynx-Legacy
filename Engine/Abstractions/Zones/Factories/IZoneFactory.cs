@@ -1,7 +1,7 @@
 ﻿using LinkLynx.Engine.Zones;
 using LinkLynx.Engine.Service.Domains;
 
-namespace LinkLynx.Engine.Abstractions.Factories
+namespace LinkLynx.Engine.Abstractions.Zones.Factories
 {
     /// <summary>
     /// Defines a factory for creating empty ZoneObject instances.

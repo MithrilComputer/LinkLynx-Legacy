@@ -1,20 +1,20 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
-using LinkLynx.Engine.Abstractions.Factories;
+using LinkLynx.Engine.Abstractions.Domain.Factories;
+using LinkLynx.Engine.Abstractions.Zones.Factories;
 using LinkLynx.Engine.Service.Domains;
 
-namespace LinkLynx.Engine.Factories
+namespace LinkLynx.Engine.Domains.Factories
 {
     internal class DomainFactory : IDomainFactory
     {
-
         private readonly DomainManager domainManager;
 
-        public DomainFactory(ILogger logger, IZoneFactory zoneFactory)
+        internal DomainFactory(ILogger logger, IZoneFactory zoneFactory)
         {
             domainManager = new DomainManager(logger, zoneFactory);
         }
 
-        public DomainManager GetDomain()
+        DomainManager IDomainFactory.GetDomain()
         {
             return domainManager;
         }

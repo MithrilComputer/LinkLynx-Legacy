@@ -1,6 +1,6 @@
 ﻿using LinkLynx.Engine.Service.Domains;
 
-namespace LinkLynx.Engine.Abstractions.Factories
+namespace LinkLynx.Engine.Abstractions.Domain.Factories
 {
     /// <summary>
     /// Used to create the <see cref="DomainManager"/>.
@@ -10,6 +10,6 @@ namespace LinkLynx.Engine.Abstractions.Factories
         /// <summary>
         /// Constructs or gets the singleton <see cref="DomainManager"/>
         /// </summary>
-        DomainManager GetDomain();
+        internal DomainManager GetDomain();
     }
 }

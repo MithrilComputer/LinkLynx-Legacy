@@ -27,4 +27,10 @@
     <ProjectReference Include="..\LinkLynx.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="SystemTests\" />
+    <Folder Include="UnitTests\Engine\Fixtures\" />
+    <Folder Include="UnitTests\Engine\Mocks\" />
+  </ItemGroup>
+
 </Project>

@@ -13,13 +13,14 @@ using LinkLynx.SignalRouting.Implementations.Collections.Registries;
 using LinkLynx.SignalRouting.Implementations.Utility.Dispatching;
 using LinkLynx.SignalRouting.Implementations.Utility.Factories;
 using LinkLynx.SignalRouting.Implementations.Utility.Helpers;
-using LinkLynx.Tests.GeneralFixtures;
 using LinkLynx.Wiring.Abstractions.Engine;
 using LinkLynx.Wiring.Bootstraps.Interfaces;
 using LinkLynx.Wiring.DI;
 using LinkLynx.Wiring.Engine.Implementations;
+using LinkLynx.Engine.Abstractions.Factories;
+using LinkLynx.Engine.Factories;
 
-namespace LinkLynx.Tests.SystemTests.Fixtures
+namespace LinkLynx.Tests.GeneralFixtures
 {
     internal class TestBootStrap : ILinkLynxBootstrap
     {
@@ -61,6 +62,11 @@ namespace LinkLynx.Tests.SystemTests.Fixtures
             //LinkLynx
             services.AddSingleton(options);
             services.AddSingleton<ILinkLynx, PublicAPI.Implementations.LinkLynx>();
+
+            //Engine
+            services.AddSingleton<IZoneFactory, ZoneFactory>();
+            services.AddSingleton<IRoomFactory, RoomFactory>();
+            services.AddSingleton<IDomainFactory, DomainFactory>();
 
             return services.BuildServiceProvider();
         }

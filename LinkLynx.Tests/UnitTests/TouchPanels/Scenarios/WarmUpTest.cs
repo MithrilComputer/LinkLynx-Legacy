@@ -10,7 +10,7 @@ using LinkLynx.Tests.SystemTests.Fixtures;
 using LinkLynx.Tests.SystemTests.Mocks;
 using NUnit.Framework;
 
-namespace LinkLynx.Tests.SystemTests.Scenarios
+namespace LinkLynx.Tests.UnitTests.TouchPanels.Scenarios
 {
     [TestFixture, Order(1)]
     public class WarmUpTest

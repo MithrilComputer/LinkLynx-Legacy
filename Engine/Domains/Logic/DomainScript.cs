@@ -5,7 +5,7 @@ namespace LinkLynx.Engine.Domains.Logic
     /// <summary>
     /// The base class for all domain level scripts.
     /// </summary>
-    public abstract class DomainScript
+    public abstract class DomainScript : IDisposable
     {
         /// <summary>
         /// The <see cref="DomainManager"/> that this script is associated with.
@@ -27,6 +27,11 @@ namespace LinkLynx.Engine.Domains.Logic
         /// Initialization function called after the system is built.
         /// </summary>
         public virtual void Initialize()
+        {
+
+        }
+
+        public virtual void Dispose()
         {
 
         }

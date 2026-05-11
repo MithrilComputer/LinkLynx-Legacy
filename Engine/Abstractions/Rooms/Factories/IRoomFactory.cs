@@ -1,7 +1,7 @@
 ﻿using LinkLynx.Engine.Rooms;
 using LinkLynx.Engine.Zones;
 
-namespace LinkLynx.Engine.Abstractions.Factories
+namespace LinkLynx.Engine.Abstractions.Rooms.Factories
 {
     /// <summary>
     /// Defines a factory for creating empty RoomObject instances.

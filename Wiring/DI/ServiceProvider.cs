@@ -112,9 +112,9 @@ namespace LinkLynx.Wiring.DI
                     return TrackDisposable(built);
                 }
 
-                ConstructorInfo[] constructors = implementationType.GetConstructors(BindingFlags.Public | BindingFlags.Instance);
+                ConstructorInfo[] constructors = implementationType.GetConstructors(BindingFlags.Public | BindingFlags.Instance | BindingFlags.NonPublic);
                 if (constructors == null || constructors.Length == 0)
-                    throw new InvalidOperationException($"[ServiceProvider] No public constructors found for '{implementationType}'.");
+                    throw new InvalidOperationException($"[ServiceProvider] No constructors found for '{implementationType}'.");
 
                 // Use the constructor with the most parametrs
                 ConstructorInfo best = constructors
@@ -140,7 +140,7 @@ namespace LinkLynx.Wiring.DI
                     }
                 }
 
-                object instance = Activator.CreateInstance(implementationType, args);
+                object instance = best.Invoke(args);
                 return TrackDisposable(instance);
             }
             finally

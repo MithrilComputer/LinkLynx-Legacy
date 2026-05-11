@@ -1,5 +1,8 @@
 ﻿using LinkLynx.Engine.Rooms;
 using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Engine.Factories;
+using LinkLynx.Engine.Abstractions.Factories;
+using LinkLynx.Engine.Zones;
 
 namespace LinkLynx.Engine.Rooms.Contexts
 {
@@ -14,53 +17,40 @@ namespace LinkLynx.Engine.Rooms.Contexts
         private readonly List<RoomObject> rooms = new List<RoomObject>();
 
         /// <summary>
+        /// A factory for creating rooms within the RoomGroup.
+        /// </summary>
+        private readonly IRoomFactory roomFactory;
+
+        /// <summary>
         /// Logger instance for logging purposes. :D
         /// </summary>
         private readonly ILogger logger;
 
         /// <summary>
-        /// The constructor for a <see cref="RoomGroup"/>.
+        /// The parent zone that contains this RoomGroup.
         /// </summary>
-        public RoomGroup(ILogger logger)
-        {
-            this.logger = logger;
-        }
+        private readonly ZoneObject parentZone;
 
         /// <summary>
         /// The constructor for a <see cref="RoomGroup"/>.
         /// </summary>
-        /// <exception cref="ArgumentNullException"></exception>
-        public RoomGroup(ILogger logger, IEnumerable<RoomObject> rooms)
+        internal RoomGroup(ILogger logger, IRoomFactory roomFactory, ZoneObject parentZone)
         {
             this.logger = logger;
-
-            if (rooms == null)
-                throw new ArgumentNullException(nameof(rooms), $"[RoomGroup] Error: Attempted to initialize RoomGroup with null rooms list.");
-
-            foreach (RoomObject room in rooms)
-            {
-                AddRoom(room);
-            }
+            this.roomFactory = roomFactory;
+            this.parentZone = parentZone;
         }
 
         /// <summary>
         /// Adds a <see cref="RoomObject"/> to the RoomGroup.
         /// </summary>
-        public void AddRoom(RoomObject room)
+        public RoomObject CreateNewRoom(ushort roomID, string roomName)
         {
-            if (room == null)
-            {
-                logger.Log($"[RoomGroup] Cannot add a null RoomObject to the RoomGroup: {room.GetType().Name}");
-                return;
-            }
+            RoomObject newRoom = roomFactory.CreateEmptyRoom(roomID, roomName, parentZone);
 
-            if (rooms.Contains(room))
-            {
-                logger.Log($"[RoomGroup] Warning: Cant add Room '{room.RoomName}' with ID '{room.RoomID}' is already in the RoomGroup.");
-                return;
-            }
+            rooms.Add(newRoom);
 
-            rooms.Add(room);
+            return newRoom;
         }
 
         /// <summary>

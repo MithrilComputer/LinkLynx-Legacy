@@ -1,8 +1,9 @@
 ﻿using LinkLynx.Options;
 using LinkLynx.PublicAPI.Interfaces;
+using LinkLynx.Tests.SystemTests.Fixtures;
 using LinkLynx.Wiring.DI;
 
-namespace LinkLynx.Tests.SystemTests.Fixtures
+namespace LinkLynx.Tests.GeneralFixtures
 {
     public static class TestLinkLynxFactory
     {

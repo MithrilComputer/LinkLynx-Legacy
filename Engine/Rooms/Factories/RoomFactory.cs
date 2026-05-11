@@ -3,7 +3,7 @@ using LinkLynx.Engine.Abstractions.Factories;
 using LinkLynx.Engine.Rooms;
 using LinkLynx.Engine.Zones;
 
-namespace LinkLynx.Engine.Factories
+namespace LinkLynx.Engine.Rooms.Factories
 {
     internal class RoomFactory : IRoomFactory
     {

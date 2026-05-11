@@ -1,11 +1,13 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Engine.Abstractions.Factories;
+using LinkLynx.Engine.Service.Domains;
 
 namespace LinkLynx.Engine.Zones.Contexts
 {
     /// <summary>
     /// A collection of ZoneObject instances.
     /// </summary>
-    public sealed class ZoneGroup
+    public sealed class ZoneGroup : IDisposable
     {
         /// <summary>
         /// The zones contained in the ZoneGroup.
@@ -18,32 +20,35 @@ namespace LinkLynx.Engine.Zones.Contexts
         private readonly ILogger logger;
 
         /// <summary>
+        /// The main factory for creating zones within the ZoneGroup.
+        /// </summary>
+        private readonly IZoneFactory zoneFactory;
+
+        /// <summary>
+        /// the parent domain that contains this ZoneGroup.
+        /// </summary>
+        private readonly DomainManager parentDomain;
+
+        /// <summary>
         /// The ZoneGroup Constructor.
         /// </summary>
-        /// <param name="logger"></param>
-        public ZoneGroup(ILogger logger)
+        internal ZoneGroup(ILogger logger, IZoneFactory zoneFactory, DomainManager parentDomain)
         {
             this.logger = logger;
+            this.zoneFactory = zoneFactory;
+            this.parentDomain = parentDomain;
         }
 
         /// <summary>
         /// Adds a ZoneObject to the ZoneGroup.
         /// </summary>
-        public void AddZone(ZoneObject zone)
+        public ZoneObject CreateNewZone(ushort zoneID, string zoneName)
         {
-            if (zone == null)
-            {
-                logger.Log($"[ZoneGroup] Warning: Attempted to add a null ZoneObject to ZoneGroup. Type: {zone.GetType().Name}");
-                return;
-            }
+            ZoneObject newZone = zoneFactory.CreateEmptyZone(zoneID, zoneName, parentDomain);
 
-            if (zones.Contains(zone))
-            {
-                logger.Log($"[ZoneGroup] Warning: Attempted to add a ZoneObject that already exists in ZoneGroup. Zone Name: {zone.ZoneName}, Zone ID: {zone.ZoneID}");
-                return;
-            }
+            zones.Add(newZone);
 
-            zones.Add(zone);
+            return newZone;
         }
 
         /// <summary>
@@ -91,6 +96,16 @@ namespace LinkLynx.Engine.Zones.Contexts
             logger.Log($"[ZoneGroup] Warning: Attempted to get a ZoneObject with Name: {zoneName} that does not exist in ZoneGroup.");
 
             return null;
+        }
+
+        public void Dispose()
+        {
+            foreach (ZoneObject zone in zones)
+            {
+                zone.Dispose();
+            }
+
+            zones.Clear();
         }
     }
 }

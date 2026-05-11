@@ -9,7 +9,7 @@ using LinkLynx.Tests.SystemTests.Fixtures;
 using LinkLynx.Wiring.DI;
 using NUnit.Framework;
 
-namespace LinkLynx.Tests.SystemTests.Scenarios
+namespace LinkLynx.Tests.UnitTests.TouchPanels.Scenarios
 {
     [TestFixture, Order(2)]
     internal class PanelAddingTests

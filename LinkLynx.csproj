@@ -26,6 +26,7 @@
     <None Remove="Core\YamlBlueprints\**" />
     <None Remove="PublicAPI\Implementations\Helpers\**" />
     <None Remove="Tests\**" />
+    <InternalsVisibleTo Include="LinkLynx.Tests" />
   </ItemGroup>
 
   <ItemGroup>
@@ -47,5 +48,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Docs\" />
+    <Folder Include="Engine\Factories\" />
   </ItemGroup>
 </Project>

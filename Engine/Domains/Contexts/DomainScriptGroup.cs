@@ -1,12 +1,15 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
+using LinkLynx.Engine.Abstractions.Domain.Factories;
+using LinkLynx.Engine.Domains.Factories;
 using LinkLynx.Engine.Domains.Logic;
+using LinkLynx.Engine.Service.Domains;
 
 namespace LinkLynx.Engine.Domains.Contexts
 {
     /// <summary>
     /// A collection of DomainScript instances assigned to a specific Domain.
     /// </summary>
-    public sealed class DomainScriptGroup
+    public sealed class DomainScriptGroup : IDisposable
     {
         /// <summary>
         /// A list of the scripts assigned to the domain.
@@ -19,59 +22,32 @@ namespace LinkLynx.Engine.Domains.Contexts
         private readonly ILogger logger;
 
         /// <summary>
-        /// A constructor for a DomainScriptGroup.
+        /// A factory for creating DomainScript instances.
         /// </summary>
-        public DomainScriptGroup(ILogger logger)
-        {
-            this.logger = logger;
-        }
+        private readonly IDomainScriptFactory scriptFactory;
 
         /// <summary>
         /// A constructor for a DomainScriptGroup.
         /// </summary>
-        /// <exception cref="ArgumentNullException"></exception>
-        public DomainScriptGroup(ILogger logger, IEnumerable<DomainScript> scripts)
+        public DomainScriptGroup(ILogger logger, DomainManager domain)
         {
             this.logger = logger;
-
-            if (scripts == null)
-                throw new ArgumentNullException(nameof(scripts), $"[DomainScriptGroup] Error: Attempted to initialize DomainScriptGroup with null scripts list.");
-
-            foreach (DomainScript script in scripts)
-            {
-                AddScript(script);
-            }
+            
+            scriptFactory = new DomainScriptFactory(domain);
         }
 
         /// <summary>
-        /// Initializes all scripts in the DomainScriptGroup.
+        /// Creates a new script of T that inherits from <see cref="DomainScript"/>, adds it to the DomainScriptGroup, and initializes it.
         /// </summary>
-        public void InitializeDomainScripts()
+        public T AddScript<T>() where T : DomainScript
         {
-            foreach (DomainScript script in scripts)
-            {
-                script.Initialize();
-            }
-        }
-
-        /// <summary>
-        /// Adds a script to the DomainScriptGroup.
-        /// </summary>
-        public void AddScript(DomainScript script)
-        {
-            if (script == null)
-            {
-                logger.Log($"[DomainScriptGroup] Warning: Attempted to add null script to DomainScriptGroup: {script.GetType().Name}");
-                return;
-            }
-
-            if (scripts.Contains(script))
-            {
-                logger.Log($"[DomainScriptGroup] Warning: Attempted to add duplicate script of type {script.GetType().Name} to DomainScriptGroup.");
-                return;
-            }
+            T script = scriptFactory.CreateScript<T>();
 
             scripts.Add(script);
+
+            script.Initialize();
+
+            return script;
         }
 
         /// <summary>
@@ -128,6 +104,17 @@ namespace LinkLynx.Engine.Domains.Contexts
             }
 
             return foundScripts;
+        }
+
+        /// <inheritdoc/>
+        public void Dispose()
+        {
+            foreach (DomainScript script in scripts)
+            {
+                script.Dispose();
+            }
+
+            scripts.Clear();
         }
     }
 }

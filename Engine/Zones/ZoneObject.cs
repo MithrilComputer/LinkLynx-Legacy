@@ -10,7 +10,7 @@ namespace LinkLynx.Engine.Zones
     /// <summary>
     /// The ZoneObject class represents a zone within the system, containing properties and methods to manage its state and associated logic and rooms.
     /// </summary>
-    public class ZoneObject
+    public class ZoneObject : IDisposable
     {
         /// <summary>
         /// The name of the Zone.
@@ -35,7 +35,7 @@ namespace LinkLynx.Engine.Zones
         /// <summary>
         /// A list of all instantiated rooms contained within this zone.
         /// </summary>
-        private readonly RoomGroup roomGroup;
+        public RoomGroup RoomGroup { get; }
 
         /// <summary>
         /// The logger instance for logging messages.
@@ -55,61 +55,17 @@ namespace LinkLynx.Engine.Zones
             ZoneID = zoneId;
             ZoneName = name;
             DomainManager = domainManager;
+
             this.logger = logger;
-            this.roomFactory = roomFactory;
-            roomGroup = new RoomGroup(logger);
+
+            RoomGroup = new RoomGroup(logger, roomFactory, this);
+            ScriptGroup = new ZoneScriptGroup(logger);
         }
 
-        /// <summary>
-        /// Adds a <see cref="RoomObject"/> to this Zone.
-        /// </summary>
-        public RoomObject CreateRoom(ushort roomId, string roomName)
+        public void Dispose()
         {
-            RoomObject newRoom = roomFactory.CreateEmptyRoom(roomId, roomName, this);
-
-            if (newRoom == null)
-            {
-                logger.Log($"[ZoneObject, Name: {ZoneName}, ID: {ZoneID}] Warning: Can't add null Room, Type: {newRoom.GetType().Name}");
-                return null;
-            }
-
-            roomGroup.AddRoom(newRoom);
-
-            return newRoom;
-        }
-
-        /// <summary>
-        /// Removes a <see cref="RoomObject"/> from this Zone.
-        /// </summary>
-        public void DestroyRoom(RoomObject room)
-        {
-            if (room == null)
-            {
-                logger.Log($"[ZoneObject, Name: {ZoneName}, ID: {ZoneID}] Warning: Can't remove null Room, Type: {room.GetType().Name}");
-                return;
-            }
-
-            roomGroup.RemoveRoom(room);
-        }
-
-        /// <summary>
-        /// Retrieves the room with the specified ID from the collection.
-        /// </summary>
-        /// <param name="id">The ID of the room to retrieve.</param>
-        /// <returns>The matching RoomObject if found; otherwise, null.</returns>
-        public RoomObject GetRoom(ushort id)
-        {
-            return roomGroup.GetRoom(id);
-        }
-
-        /// <summary>
-        /// Retrieves a room with the specified name from the collection.
-        /// </summary>
-        /// <param name="name">The name of the room to retrieve.</param>
-        /// <returns>The matching RoomObject if found; otherwise, null.</returns>
-        public RoomObject GetRoom(string name)
-        {
-            return roomGroup.GetRoom(name);
+            ScriptGroup.Dispose();
+            RoomGroup.Dispose();
         }
     }
 }

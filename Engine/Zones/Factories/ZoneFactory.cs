@@ -3,7 +3,7 @@ using LinkLynx.Engine.Abstractions.Factories;
 using LinkLynx.Engine.Service.Domains;
 using LinkLynx.Engine.Zones;
 
-namespace LinkLynx.Engine.Factories
+namespace LinkLynx.Engine.Zones.Factories
 {
     internal class ZoneFactory : IZoneFactory
     {
