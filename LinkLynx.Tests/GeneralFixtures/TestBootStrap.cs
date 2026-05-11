@@ -1,9 +1,11 @@
 ﻿using LinkLynx.Debuging.Abstractions.Logging;
 using LinkLynx.Engine.Abstractions.Domain.Factories;
 using LinkLynx.Engine.Abstractions.Rooms.Factories;
+using LinkLynx.Engine.Abstractions.Service;
 using LinkLynx.Engine.Abstractions.Zones.Factories;
 using LinkLynx.Engine.Domains.Factories;
 using LinkLynx.Engine.Rooms.Factories;
+using LinkLynx.Engine.Service.Domains;
 using LinkLynx.Engine.Zones.Factories;
 using LinkLynx.Options;
 using LinkLynx.PublicAPI.Interfaces;
@@ -71,6 +73,7 @@ namespace LinkLynx.Tests.GeneralFixtures
             services.AddSingleton<IZoneFactory, ZoneFactory>();
             services.AddSingleton<IRoomFactory, RoomFactory>();
             services.AddSingleton<IDomainFactory, DomainFactory>();
+            services.AddSingleton<IDomainManager, DomainManager>();
 
             return services.BuildServiceProvider();
         }
