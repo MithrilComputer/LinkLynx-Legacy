@@ -3,7 +3,7 @@ using LinkLynx.Core.CrestronWrappers;
 using LinkLynx.SignalRouting.Implementations.Collections.Pages.Logic;
 using LinkLynx.Tests.GeneralMocks;
 
-namespace LinkLynx.Tests.UnitTests.TouchPanels.Mocks
+namespace LinkLynx.Tests.TouchPanels.Mocks
 {
     [Page(1)]
     public class TestPage : PageLogicScript

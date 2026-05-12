@@ -2,7 +2,7 @@
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 
-namespace LinkLynx.Tests.UnitTests.DI
+namespace LinkLynx.Tests.DI
 {
     [TestFixture]
     public class GeneralTests

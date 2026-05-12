@@ -7,9 +7,9 @@ using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.Tests.GeneralFixtures;
 using LinkLynx.Tests.GeneralMocks;
 using NUnit.Framework;
-using LinkLynx.Tests.UnitTests.TouchPanels.Mocks;
+using LinkLynx.Tests.TouchPanels.Mocks;
 
-namespace LinkLynx.Tests.UnitTests.TouchPanels.Scenarios
+namespace LinkLynx.Tests.TouchPanels.Scenarios
 {
     [TestFixture, Order(1)]
     public class WarmUpTest
@@ -91,13 +91,16 @@ namespace LinkLynx.Tests.UnitTests.TouchPanels.Scenarios
 
             TestContext.WriteLine($"Time elapsed to register {panels.Length} panels: {stopwatch.Elapsed.TotalMilliseconds} ms");
 
-            stopwatch.Restart();
+            SignalEventData sig = new SignalEventData(
+                (int)TestButtons.Button1,
+                SigType.Bool,
+                true
+            );
 
+            stopwatch.Restart();
 
             for (int i = 0; i < panels.Length; i++)
             {
-                SignalEventData sig = new SignalEventData((int)TestButtons.Button1, SigType.Bool, true);
-
                 linkLynx?.HandleSimpleSignal(panels[i], sig);
 
                 Assert.That(TestPage.NumberOfCalls, Is.EqualTo(1 + i));

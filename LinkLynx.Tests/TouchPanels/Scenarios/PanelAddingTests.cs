@@ -1,14 +1,14 @@
 ﻿using LinkLynx.Core.CrestronWrappers;
+using LinkLynx.Core.Signals;
 using LinkLynx.Debuging.Abstractions.Logging;
 using LinkLynx.Options;
-using LinkLynx.Core.Signals;
 using LinkLynx.PublicAPI.Interfaces;
 using LinkLynx.Tests.GeneralFixtures;
 using LinkLynx.Tests.GeneralMocks;
 using LinkLynx.Wiring.DI;
 using NUnit.Framework;
 
-namespace LinkLynx.Tests.UnitTests.TouchPanels.Scenarios
+namespace LinkLynx.Tests.TouchPanels.Scenarios
 {
     [TestFixture, Order(2)]
     internal class PanelAddingTests

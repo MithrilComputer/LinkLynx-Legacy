@@ -28,9 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="SystemTests\" />
-    <Folder Include="UnitTests\Engine\Fixtures\" />
-    <Folder Include="UnitTests\Engine\Mocks\" />
+    <Folder Include="Engine\Fixtures\" />
   </ItemGroup>
 
 </Project>

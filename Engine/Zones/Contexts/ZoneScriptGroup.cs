@@ -51,9 +51,9 @@ namespace LinkLynx.Engine.Zones.Contexts
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <returns></returns>
-        public ZoneScript AddScript<T>() where T : ZoneScript
+        public T AddScript<T>() where T : ZoneScript
         {
-            ZoneScript script = zoneScriptFactory.CreateScript<T>();
+            T script = zoneScriptFactory.CreateScript<T>();
 
             scripts.Add(script);
 
