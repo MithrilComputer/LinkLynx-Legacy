@@ -5,7 +5,7 @@ namespace LinkLynx.PublicAPI.Globals
     /// <summary>
     /// A public static logger for logging messages to the Crestron Console.
     /// </summary>
-    public static class ConsoleLogger
+    public static class LynxConsoleLogger
     {
         private static ILogger logger;
 

@@ -46,7 +46,7 @@ namespace LinkLynx.Tests.Engine.Scenarios
 
             RoomObject testRoom = TestRoom(testZone);
 
-            // Test Script Retrieval -----------------------------------------
+            // Script Retrieval ------------------------------------------------
 
             TestDomainScript retrievedDomainScript = domainManager.ScriptGroup.GetScriptFromType<TestDomainScript>();
             TestZoneScript retrievedZoneScript = testZone.ScriptGroup.GetScriptFromType<TestZoneScript>();
