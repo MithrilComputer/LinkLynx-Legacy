@@ -105,7 +105,7 @@ namespace LinkLynx.PublicAPI.Implementations
         /// <exception cref="InvalidOperationException">If a panel fails to register</exception>
         public ILinkLynx RegisterPanel(BasicTriList panel)
         {
-            TouchPanelDevice panelDevice = new TouchPanelDevice(panel, consoleLogger);
+            TouchPanelDevice panelDevice = new TouchPanelDevice(panel, consoleLogger); // TODO Replace with factory
 
             if (!panelPool.TryAddPanel(panelDevice.IPID, panelDevice))
             { consoleLogger.Log($"[LinkLynx] Can not register an already registered device. Did you try to register a duplicate?."); return this; }

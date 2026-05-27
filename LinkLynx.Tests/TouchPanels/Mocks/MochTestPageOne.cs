@@ -25,5 +25,10 @@ namespace LinkLynx.Tests.TouchPanels.Mocks
         {
             NumberOfCalls++;
         }
+
+        public override void Initialize()
+        {
+            
+        }
     }
 }

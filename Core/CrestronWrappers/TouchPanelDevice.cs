@@ -79,7 +79,7 @@ namespace LinkLynx.Core.CrestronWrappers
         /// </summary>
         /// <param name="panel">The Crestron panel to wrap.</param>
         /// <param name="logger">Used for logging to the console.</param>
-        public TouchPanelDevice(BasicTriList panel, ILogger logger)
+        internal TouchPanelDevice(BasicTriList panel, ILogger logger)
         {
             IPID = panel.ID;
             IsOnline = panel.IsOnline;
@@ -102,7 +102,7 @@ namespace LinkLynx.Core.CrestronWrappers
         /// Use this constructor when running unit tests or working offline where no
         /// physical <see cref="BasicTriList"/> instance is available.
         /// </remarks>
-        public TouchPanelDevice(uint deviceID, bool isOnline, string name, ILogger logger)
+        internal TouchPanelDevice(uint deviceID, bool isOnline, string name, ILogger logger)
         {
             IPID = deviceID;
             IsOnline = isOnline;

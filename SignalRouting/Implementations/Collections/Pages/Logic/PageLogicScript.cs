@@ -24,7 +24,7 @@ namespace LinkLynx.SignalRouting.Implementations.Collections.Pages.Logic
         /// <summary>
         /// Allows for initialization of the page logic at runtime.
         /// </summary>
-        public virtual void Initialize() { }
+        public abstract void Initialize();
 
         /// <summary>
         /// Allows for setting the page logic to default states.

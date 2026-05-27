@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinkLynx", "LinkLynx.csproj
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinkLynx.Tests", "LinkLynx.Tests\LinkLynx.Tests.csproj", "{F84DECC0-587C-46DD-ABEB-25543BE09733}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinkLynx.Sandbox", "..\LinkLynx.Sandbox\LinkLynx.Sandbox.csproj", "{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{F84DECC0-587C-46DD-ABEB-25543BE09733}.Release|x64.Build.0 = Release|Any CPU
 		{F84DECC0-587C-46DD-ABEB-25543BE09733}.Release|x86.ActiveCfg = Release|Any CPU
 		{F84DECC0-587C-46DD-ABEB-25543BE09733}.Release|x86.Build.0 = Release|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Debug|x64.Build.0 = Debug|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Debug|x86.Build.0 = Debug|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Release|x64.ActiveCfg = Release|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Release|x64.Build.0 = Release|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Release|x86.ActiveCfg = Release|Any CPU
+		{F41BBA39-F9B4-46FC-B228-9B9EC41047C2}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
