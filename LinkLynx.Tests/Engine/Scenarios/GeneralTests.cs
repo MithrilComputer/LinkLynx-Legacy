@@ -56,6 +56,24 @@ namespace LinkLynx.Tests.Engine.Scenarios
             Assert.That(retrievedZoneScript, Is.Not.Null);
             Assert.That(retrievedRoomScript, Is.Not.Null);
 
+            // Room asset creation and retrieval ------------------------------
+
+            TestAsset testAsset = new TestAsset(1);
+            TestAsset testAssetTwo = new TestAsset(2);
+
+            testRoom.AssetGroup.CreateAsset("testAsset", 1, testAsset);
+            testRoom.AssetGroup.CreateAsset("testAssetTwo", 2, testAssetTwo);
+
+            TestAsset retrievedAssetOne = testRoom.AssetGroup.GetAsset<TestAsset>();
+            TestAsset retrievedAssetTwo = testRoom.AssetGroup.GetAsset<TestAsset>("testAsset");
+            TestAsset retrievedAssetThree = testRoom.AssetGroup.GetAsset<TestAsset>(1);
+            TestAsset retrievedAssetsFour = testRoom.AssetGroup.GetAssets<TestAsset>().First();
+
+            Assert.That(retrievedAssetOne, Is.EqualTo(testAsset));
+            Assert.That(retrievedAssetTwo, Is.EqualTo(testAsset));
+            Assert.That(retrievedAssetThree, Is.EqualTo(testAsset));
+            Assert.That(retrievedAssetsFour, Is.EqualTo(testAsset));
+
             // Test Cleanup and Disposal --------------------------------------
 
             linkLynx.Cleanup();
