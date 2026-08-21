@@ -1,6 +1,6 @@
 # LinkLynx-Legacy
 
-![WakaTime](https://drewsawsomewakasite.site/api/badge/Drew/interval:any/project:LinkLynx) [![CI](https://github.com/MithrilComputer/LinkLynx/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/MithrilComputer/LinkLynx/actions/workflows/CI.yml) ![License](https://img.shields.io/github/license/MithrilComputer/LinkLynx) ![Last Commit](https://img.shields.io/github/last-commit/MithrilComputer/LinkLynx-Legacy)
+![WakaTime](https://drewsawsomewakasite.site/api/badge/Drew/interval:any/project:LinkLynx) [![CI](https://github.com/MithrilComputer/LinkLynx/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/MithrilComputer/LinkLynx-Legacy/actions/workflows/CI.yml) ![License](https://img.shields.io/github/license/MithrilComputer/LinkLynx) ![Last Commit](https://img.shields.io/github/last-commit/MithrilComputer/LinkLynx-Legacy)
 
 This project has been archived, Here is the up to date version: https://github.com/MithrilComputer/LinkLynx
 
