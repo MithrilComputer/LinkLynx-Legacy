@@ -2,7 +2,7 @@
 
 ![WakaTime](https://drewsawsomewakasite.site/api/badge/Drew/interval:any/project:LinkLynx) [![CI](https://github.com/MithrilComputer/LinkLynx/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/MithrilComputer/LinkLynx-Legacy/actions/workflows/CI.yml) ![License](https://img.shields.io/github/license/MithrilComputer/LinkLynx) ![Last Commit](https://img.shields.io/github/last-commit/MithrilComputer/LinkLynx-Legacy)
 
-This project has been archived, Here is the up to date version: https://github.com/MithrilComputer/LinkLynx
+This project has been depericated. For more info see https://github.com/MithrilComputer/Lace
 
 LinkLynx is a lightweight development framework designed to drastically speed up and simplify development for most small to medium Crestron programs for 4-Series Processors Only. (Pre Release Early Alpha!!)
 
@@ -15,7 +15,6 @@ LinkLynx is a lightweight development framework designed to drastically speed up
 - [API Reference](docs/API.md)
 - [Features](#features)
 - [License](#license)
-
 
 ## Download
 Get the latest DLL from the [Releases page](https://github.com/MithrilComputer/LinkLynx/releases/latest).
